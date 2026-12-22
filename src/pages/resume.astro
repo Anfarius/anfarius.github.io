@@ -1,51 +1,124 @@
 ---
-import Layout from "../layouts/Layout.astro"
+import Layout from "../layouts/Layout.astro";
+
+const experience = [
+    {
+        company: "Keywords Studios",
+        roles: [
+            {
+                title: "FQA Project Manager",
+                period: "2021 – Present",
+                points: [
+                    "Responsible for multiple FQA projects and teams",
+                    "Manage the work and development of 10+ team leaders and ~100 testers",
+                    "Support direct reports in achieving their career goals",
+                    "Ensure projects meet development milestones and budget goals",
+                    "Main point of contact for clients; negotiate contracts and report to stakeholders daily",
+                    "Take part in building internal processes across multiple functions",
+                    "Build test strategy together with the client and ensure its execution",
+                ],
+            },
+            {
+                title: "FQA Lead",
+                period: "2019 – 2021",
+                points: [
+                    "Led FQA teams of up to 50 people on several projects",
+                    "Acted as the Project Manager's backup",
+                ],
+            },
+            {
+                title: "FQA Senior Tester",
+                period: "2019",
+                points: [
+                    "Led FQA teams of up to 30 people on several projects",
+                    "Supported the launch of the FQA service line in Katowice",
+                ],
+            },
+        ],
+    },
+    {
+        company: "Jujubee",
+        roles: [
+            {
+                title: "QA Lead & QA Tester",
+                period: "2017 – 2019",
+                points: ["Performed various types of testing on mobile, PC and console titles"],
+            },
+        ],
+    },
+];
+
+const education = [
+    { school: "University of Silesia", degree: "Bachelor of Engineering, Computer Science", period: "2024 – Present" },
+    {
+        school: "University of Silesia",
+        degree: "Master of Arts, English Philology",
+        period: "2012 – 2017",
+        note: "Interactive Entertainment Design and Game Localization",
+    },
+];
+
+const skills = [
+    "Project Management", "Quality Assurance", "Video Game Development", "Presenting",
+    "Mentoring & Coaching", "Managing Stakeholders", "Leading Teams", "Budgeting",
+    "Test Plan Creation", "Client Communication", "Line Management", "Invoicing",
+];
 ---
 
-<Layout class="resume">
-    <section class="resume-viewer">
+<Layout>
+    <section class="resume">
         <h1>My <span>Resume</span></h1>
+        <p class="summary">
+            Project manager with comprehensive knowledge of the outsourced QA business. Experienced in building and
+            maintaining client relationships, preparing reports for key stakeholders, managing budgets and timelines,
+            and creating test strategies.
+        </p>
 
-        <div class="pdf-viewer">
-            <iframe
-                    src="/resume.pdf"
-                    width="100%"
-                    height="100%"
-                    style="border:1px solid var(--accent);"
-                    title="Resume PDF">
-            </iframe>
-        </div>
+        <h2>Experience</h2>
+        {experience.map((job) => (
+            <div class="job">
+                <h3>{job.company}</h3>
+                {job.roles.map((role) => (
+                    <div class="role">
+                        <p class="role-head"><strong>{role.title}</strong> <span class="period">{role.period}</span></p>
+                        <ul>{role.points.map((p) => <li>{p}</li>)}</ul>
+                    </div>
+                ))}
+            </div>
+        ))}
 
-        <a href="/resume.pdf" download class="download-btn">Download PDF</a>
+        <h2>Education</h2>
+        {education.map((e) => (
+            <div class="role">
+                <p class="role-head"><strong>{e.school}</strong> <span class="period">{e.period}</span></p>
+                <p>{e.degree}{e.note && <> · {e.note}</>}</p>
+            </div>
+        ))}
+
+        <h2>Certifications</h2>
+        <p>AgilePM Foundation: philosophy and principles, techniques and roles</p>
+
+        <h2>Languages</h2>
+        <p>English (fluent), Polish (native)</p>
+
+        <h2>Skills</h2>
+        <ul class="skills">{skills.map((s) => <li>{s}</li>)}</ul>
     </section>
-
 </Layout>
 
 <style>
-    .pdf-viewer {
-        width: 100%;
-        aspect-ratio: 595/925;
-
+    .resume {
         max-width: 800px;
-        max-height: 1190px;
+        margin: 0 auto;
+        padding: 4rem 2rem 6rem 2rem;
     }
-
-    .resume-viewer {
-        padding: 4rem 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        gap: 2rem;
-    }
-
-    .download-btn {
-        margin-top: 1rem;
-        padding: 0.75rem 1.5rem;
-        background: var(--accent);
-        color: white;
-        border-radius: 0.5rem;
-        text-decoration: none;
-        font-weight: 600;
-    }
+    h1 { text-align: center; margin-bottom: 2rem; }
+    h2 { margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--accent); padding-bottom: 0.25rem; }
+    h3 { margin: 1.5rem 0 0.5rem; }
+    .role { margin-bottom: 1.25rem; }
+    .role-head { margin: 0 0 0.25rem; }
+    .period { color: var(--muted); margin-left: 0.5rem; font-weight: normal; }
+    ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+    .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skills li { background: var(--accent); color: white; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.9rem; }
 </style>
